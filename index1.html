@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме | Кокорев Данила</title>
+    <style>
+        /* ========== БАЗОВЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        /* ========== КОНТЕЙНЕР ========== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========== ШАПКА ========== */
+        header {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header .title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* ========== ОБЩИЕ СТИЛИ ДЛЯ СЕКЦИЙ ========== */
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .section h2 {
+            color: #1a73e8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        /* Анимация появления секций при скролле */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== ОПЫТ РАБОТЫ (выезжающие описания) ========== */
+        .job-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .job-header {
+            padding: 20px;
+            cursor: pointer;
+            background: #f8f9fa;
+            transition: background 0.3s;
+        }
+
+        .job-header:hover {
+            background: #e9ecef;
+        }
+
+        .job-header h3 {
+            color: #2d3436;
+            margin-bottom: 5px;
+        }
+
+        .job-header .company {
+            color: #1a73e8;
+            font-weight: bold;
+        }
+
+        .job-header .date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .job-description {
+            max-height: 0;
+            padding: 0 20px;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.3s;
+            background: white;
+        }
+
+        .job-card.active .job-description {
+            max-height: 150px;
+            padding: 0 20px 20px 20px;
+        }
+
+        /* ========== НАВЫКИ (сетка) ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ========== ТАБЛИЦА ОБРАЗОВАНИЯ ========== */
+        .education-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .education-table th,
+        .education-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .education-table th {
+            background: #1a73e8;
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .education-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* ========== РАСКРЫВАЮЩИЙСЯ СПИСОК ========== */
+        details {
+            margin-top: 10px;
+        }
+
+        details summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #1a73e8;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        details p {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 5px;
+        }
+
+        /* ========== ФОРМА ОБРАТНОЙ СВЯЗИ ========== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a73e8;
+            box-shadow: 0 0 5px rgba(26,115,232,0.3);
+        }
+
+        /* ========== КНОПКИ ========== */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26,115,232,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1a73e8;
+            color: #1a73e8;
+        }
+
+        .btn-outline:hover {
+            background: #1a73e8;
+            color: white;
+        }
+
+        /* ========== АДАПТИВНОСТЬ ========== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .job-card.active .job-description {
+                max-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ========== ШАПКА ========== -->
+        <header>
+            <!-- ВАЖНО: ЗДЕСЬ ВАША ФОТОГРАФИЯ -->
+            <!-- Чтобы вставить своё фото: -->
+            <!-- 1. Положите файл фото в ту же папку, что и index.html -->
+            <!-- 2. Назовите его, например, myphoto.jpg -->
+            <!-- 3. Замените "your-photo.jpg" на "myphoto.jpg" -->
+            <img src="myphoto.jpg" alt="Фото Кокорев Данила" class="avatar" id="userPhoto">
+            <h1>Кокорев Данила Олегович</h1>
+            <div class="title">Студент 3 курса | Группа АДБ-23-07 | МГТУ "СТАНКИН"</div>
+        </header>
+
+        <!-- ========== КРАТКАЯ ИНФОРМАЦИЯ ========== -->
+        <section class="section fade-up" id="about">
+            <h2>📄 Обо мне</h2>
+            <p>Меня зовут Данила, я студент 3 курса МГТУ "СТАНКИН" по направлению "Автоматизация технологических процессов". Увлекаюсь веб-разработкой, современными технологиями и созданием удобных пользовательских интерфейсов. Стремлюсь развиваться в сфере IT и применять полученные знания на практике.</p>
+        </section>
+
+        <!-- ========== ОПЫТ РАБОТЫ (выезжающие описания) ========== -->
+        <section class="section fade-up" id="experience">
+            <h2>💼 Опыт работы</h2>
+            
+            <div class="job-card">
+                <div class="job-header" onclick="toggleJob(this)">
+                    <h3>Стажёр-разработчик</h3>
+                    <div class="company">IT-лаборатория МГТУ "СТАНКИН"</div>
+                    <div class="date">2024 — настоящее время</div>
+                </div>
+                <div class="job-description">
+                    Разработка внутренних веб-приложений для университета, работа с базами данных, создание адаптивных интерфейсов.
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header" onclick="toggleJob(this)">
+                    <h3>Фриланс-разработчик</h3>
+                    <div class="company">Self-employed</div>
+                    <div class="date">2023 — настоящее время</div>
+                </div>
+                <div class="job-description">
+                    Создание сайтов-визиток, лендингов, доработка существующих проектов под ключ.
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header" onclick="toggleJob(this)">
+                    <h3>Учебная практика</h3>
+                    <div class="company">ООО "ТехноИнтеграция"</div>
+                    <div class="date">Лето 2024</div>
+                </div>
+                <div class="job-description">
+                    Помощь в разработке внутренней CRM-системы, написание документации, тестирование.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== НАВЫКИ ========== -->
+        <section class="section fade-up" id="skills">
+            <h2>🛠️ Навыки</h2>
+            <div class="skills-grid">
+                <div class="skill-item" onclick="alert('Уровень: Продвинутый')">HTML5/CSS3</div>
+                <div class="skill-item" onclick="alert('Уровень: Средний')">JavaScript</div>
+                <div class="skill-item" onclick="alert('Уровень: Начальный')">React</div>
+                <div class="skill-item" onclick="alert('Уровень: Средний')">Python</div>
+                <div class="skill-item" onclick="alert('Уровень: Средний')">Git / GitHub</div>
+                <div class="skill-item" onclick="alert('Уровень: Продвинутый')">Английский B1</div>
+                <div class="skill-item" onclick="alert('Уровень: Средний')">Figma</div>
+                <div class="skill-item" onclick="alert('Уровень: Базовый')">SQL</div>
+            </div>
+        </section>
+
+        <!-- ========== ОБРАЗОВАНИЕ (таблица) ========== -->
+        <section class="section fade-up" id="education">
+            <h2>🎓 Образование</h2>
+            <table class="education-table">
+                <thead>
+                    <tr><th>Учебное заведение</th><th>Специальность</th><th>Год окончания</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>МГТУ "СТАНКИН"</strong></td><td>Автоматизация технологических процессов (АДБ-23-07)</td><td>2026 (ожидаемо)</td></tr>
+                    <tr><td>Колледж (или школа)</td><td>Основное общее образование</td><td>2022</td></tr>
+                    <tr><td>Онлайн-курсы</td><td>Веб-разработка (HTML, CSS, JS)</td><td>2023</td></tr>
+                    <tr><td>Stepik</td><td>Python для начинающих</td><td>2024</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ========== РАСКРЫВАЮЩИЙСЯ СПИСОК (сертификаты) ========== -->
+        <section class="section fade-up">
+            <h2>📜 Достижения и сертификаты</h2>
+            <details>
+                <summary>🏆 Мои достижения (нажмите, чтобы раскрыть)</summary>
+                <p>✅ Участие в хакатоне МГТУ "СТАНКИН" 2024<br>✅ Сертификат "JavaScript Algorithms" (Stepik)<br>✅ Сертификат "Git и GitHub" (Hexlet)<br>✅ Английский язык — уровень B1 (Intermediate)</p>
+            </details>
+        </section>
+
+        <!-- ========== ДОПОЛНИТЕЛЬНО (раскрывающийся список) ========== -->
+        <section class="section fade-up">
+            <h2>📚 Проекты</h2>
+            <details>
+                <summary>💻 Мои учебные проекты</summary>
+                <p>🔹 Сайт-визитка для студенческого совета<br>🔹 Калькулятор на JavaScript<br>🔹 Адаптивное резюме (этот проект)<br>🔹 Telegram-бот на Python</p>
+            </details>
+        </section>
+
+        <!-- ========== ФОРМА ОБРАТНОЙ СВЯЗИ ========== -->
+        <section class="section fade-up" id="contact">
+            <h2>📧 Связаться со мной</h2>
+            <div class="form-group">
+                <label>Ваше имя:</label>
+                <input type="text" id="contactName" placeholder="Введите ваше имя">
+            </div>
+            <div class="form-group">
+                <label>Ваш Email:</label>
+                <input type="email" id="contactEmail" placeholder="example@mail.com">
+            </div>
+            <div class="form-group">
+                <label>Сообщение:</label>
+                <textarea rows="4" id="contactMessage" placeholder="Напишите мне..."></textarea>
+            </div>
+            <button class="btn" onclick="sendMessage()">📨 Отправить сообщение</button>
+            <button class="btn btn-outline" onclick="scrollToTop()">⬆ Наверх</button>
+        </section>
+    </div>
+
+    <script>
+        // ========== АНИМАЦИЯ ПРИ СКРОЛЛЕ ==========
+        const fadeElements = document.querySelectorAll('.fade-up');
+        
+        function checkVisibility() {
+            fadeElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkVisibility);
+        window.addEventListener('load', checkVisibility);
+        
+        // ========== ВЫЕЗЖАЮЩИЕ ОПИСАНИЯ (аккордеон) ==========
+        function toggleJob(header) {
+            const card = header.parentElement;
+            card.classList.toggle('active');
+        }
+        
+        // ========== ПЛАВНЫЙ СКРОЛЛ К ФОРМЕ ==========
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // ========== КНОПКА "СВЯЗАТЬСЯ СО МНОЙ" ==========
+        const headerDiv = document.querySelector('header');
+        const contactBtn = document.createElement('button');
+        contactBtn.className = 'btn';
+        contactBtn.style.marginTop = '20px';
+        contactBtn.innerHTML = '📞 Связаться со мной';
+        contactBtn.onclick = scrollToContact;
+        headerDiv.appendChild(contactBtn);
+        
+        // ========== КНОПКА "СКАЧАТЬ РЕЗЮМЕ" (заглушка) ==========
+        const downloadBtn = document.createElement('button');
+        downloadBtn.className = 'btn btn-outline';
+        downloadBtn.style.marginTop = '20px';
+        downloadBtn.style.marginLeft = '10px';
+        downloadBtn.innerHTML = '📄 Скачать резюме (PDF)';
+        downloadBtn.onclick = () => {
+            alert('Функция скачивания резюме. В реальном проекте здесь была бы ссылка на PDF-файл.');
+        };
+        headerDiv.appendChild(downloadBtn);
+        
+        // ========== ВАЛИДАЦИЯ ФОРМЫ ==========
+        function sendMessage() {
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+            
+            if (!name) {
+                alert('Пожалуйста, введите ваше имя!');
+                return;
+            }
+            if (!email) {
+                alert('Пожалуйста, введите ваш email!');
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Введите корректный email (пример: name@domain.com)!');
+                return;
+            }
+            if (!message) {
+                alert('Пожалуйста, введите сообщение!');
+                return;
+            }
+            
+            alert(`Спасибо, ${name}! Ваше сообщение отправлено. Я свяжусь с вами в ближайшее время.`);
+            
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // ========== ДОБАВЛЯЕМ ДАННЫЕ В КОНСОЛЬ ==========
+        console.log('Резюме Кокорева Данилы Олеговича');
+        console.log('Группа: АДБ-23-07');
+        console.log('Вуз: МГТУ "СТАНКИН"');
+    </script>
+</body>
+</html>
